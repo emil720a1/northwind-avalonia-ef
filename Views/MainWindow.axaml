@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:NorthwindEfDesktop.ViewModels"
+        x:Class="NorthwindEfDesktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1020" Height="720" MinWidth="760" MinHeight="560"
+        Title="Northwind — дослідження даних">
+    <Grid RowDefinitions="Auto,Auto,*" Margin="32" RowSpacing="20">
+        <StackPanel Spacing="6">
+            <TextBlock Text="Northwind" FontSize="30" FontWeight="Bold"/>
+            <TextBlock Text="Практична робота 3.3 · Запити до бази даних" Opacity="0.72"/>
+        </StackPanel>
+        <Border Grid.Row="1" Padding="18" CornerRadius="10" Background="#242B38">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Підключення до MySQL" FontSize="18" FontWeight="SemiBold"/>
+                <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="12">
+                    <TextBox PlaceholderText="Користувач MySQL" Text="{Binding UserName}"/>
+                    <TextBox Grid.Column="1" PlaceholderText="Пароль" PasswordChar="●" Text="{Binding Password}"/>
+                    <Button Grid.Column="2" Content="Підключити" Command="{Binding ConnectCommand}"/>
+                </Grid>
+                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Opacity="0.75"/>
+            </StackPanel>
+        </Border>
+        <Grid Grid.Row="2" ColumnDefinitions="260,*" ColumnSpacing="20">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Запити" FontSize="18" FontWeight="SemiBold"/>
+                <Button Content="3 · Клієнти за країнами" HorizontalAlignment="Stretch" IsEnabled="{Binding IsConnected}" Command="{Binding RunQueryCommand}" CommandParameter="3"/>
+                <Button Content="4 · Клієнти та працівники" HorizontalAlignment="Stretch" IsEnabled="{Binding IsConnected}" Command="{Binding RunQueryCommand}" CommandParameter="4"/>
+                <Button Content="5 · Вартість перевезень" HorizontalAlignment="Stretch" IsEnabled="{Binding IsConnected}" Command="{Binding RunQueryCommand}" CommandParameter="5"/>
+                <Button Content="6 · Товари та категорії" HorizontalAlignment="Stretch" IsEnabled="{Binding IsConnected}" Command="{Binding RunQueryCommand}" CommandParameter="6"/>
+            </StackPanel>
+            <Border Grid.Column="1" Padding="20" CornerRadius="10" Background="#242B38">
+                <Grid RowDefinitions="Auto,*" RowSpacing="12">
+                    <TextBlock Text="{Binding ResultTitle}" FontSize="18" FontWeight="SemiBold"/>
+                    <ListBox Grid.Row="1" ItemsSource="{Binding Results}"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
